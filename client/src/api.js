@@ -21,8 +21,9 @@ api.interceptors.response.use(
     const isAuthForm = url.includes("/auth/login") || url.includes("/auth/register");
     if (err.response?.status === 401 && !isAuthForm) {
       localStorage.removeItem("token");
-      if (!window.location.pathname.startsWith("/login")) {
-        window.location.href = "/login?expired=1";
+      const loginPath = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/login`;
+      if (!window.location.pathname.startsWith(loginPath)) {
+        window.location.href = `${loginPath}?expired=1`;
       }
     }
     return Promise.reject(err);

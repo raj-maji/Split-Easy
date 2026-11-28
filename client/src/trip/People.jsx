@@ -17,7 +17,7 @@ export default function People() {
   const [target, setTarget] = useState("");
 
   const canInvite = isAdmin || trip.membersCanInvite;
-  const joinLink = `${window.location.origin}/join/${trip.inviteToken}`;
+  const joinLink = `${window.location.origin}${import.meta.env.BASE_URL}join/${trip.inviteToken}`;
   const loadInvites = () => isAdmin && api.get(`/trips/${trip._id}/invitations`).then((r) => setInvites(r.data.invitations)).catch(() => setInvites([]));
   useEffect(() => { loadInvites(); }, [trip._id, isAdmin]); // eslint-disable-line
 
